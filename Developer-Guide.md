@@ -15,8 +15,8 @@ For core developers, we use a *shared repository model*: all developers should c
 
 We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches. The general workflow is:
 * Create a new branch, with a descriptive name (for example: `feature/openorb-integration-layer` or `bugfix/output-format-error`
-* Write code, make commits. Try to follow the best practices when making commits.
-* When your feature (or bugfix) is ready, open a pull request.
+* Write code, make commits. Try to follow the best practices when making commits (see below for more).
+* When your feature (or bugfix) is ready, open a [pull request](https://help.github.com/articles/about-pull-requests/).
 * Assign someone in the team to review it. They will check the code passes coding standards, has unit tests, has documentation, doesn't have any obvious bugs, and generally looks OK.
 * When the code passes review, merge it to master.
 
