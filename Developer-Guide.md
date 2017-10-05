@@ -5,7 +5,7 @@ Asteroid Institute-sponsored codes live in the https://github.com/B612-Asteroid-
 
 If you're a core developer on an AI-sponsored project, you should already be a member of the GitHub organization. That allows you to create repositories, and add commits to them. If you're not a core contributor but are interested in contributing, you can fork the repository and send us a pull request.
 
-## Coding standards
+## Code Formatting Standards
 
 Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.python.org/dev/peps/pep-0008/) for Python code.
 
@@ -15,7 +15,7 @@ For core developers, we use a *shared repository model*: all developers should c
 
 We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches. The general workflow is:
 * Create a new branch, with a descriptive name (for example: `feature/openorb-integration-layer` or `bugfix/output-format-error`
-* Write code, make commits
+* Write code, make commits. Try to follow the best practices when making commits.
 * When your feature (or bugfix) is ready, open a pull request.
 * Assign someone in the team to review it. They will check the code passes coding standards, has unit tests, has documentation, doesn't have any obvious bugs, and generally looks OK.
 * When the code passes review, merge it to master.
