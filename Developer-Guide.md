@@ -34,6 +34,16 @@ Commits should be organized into discrete, self-contained units of change. A goo
 
 We follow standard conventions for Git commit messages, which consist of a short summary line followed by body of discussion. Read Tim Pope's blog post about [commit message formatting](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
+## Testing and Documentation
+
+All new features must come with [pytest-runnable unit tests](https://docs.pytest.org/en/latest/).
+
+New or modified functions, classes, etc. need to be accurately documented. We use the [Google docstring format](https://stackoverflow.com/questions/3898572/what-is-the-standard-python-docstring-format) convention.
+
+High-level / end-user documentation must be updated to reflect new features. We use [Sphinx](http://www.sphinx-doc.org/en/stable/) for high-level documentation.
+
+When reviewing the code, the reviewers will check that unit tests and documentation exist and are complete.
+
 ## Code Reviews
 
 We review work before it is merged to ensure that code is maintainable and usable by someone other than the author.
