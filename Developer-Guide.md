@@ -22,45 +22,19 @@ The general workflow is:
 
 For more details, see the [GitHub flow](https://help.github.com/articles/github-flow/) guide.
 
-## Commit Organization Best Practices
+## Best Practices when Committing
 
-## Commit Message Best Practices
+### Commits should represent discrete logical changes to the code
 
-Generally you should write your commit messages in an editor, not at the prompt.
-Reserve the `git commit -m "message"` pattern for 'work in progress' commits that will be rebased before code review.
+OpenStack has an [excellent discussion of commit best practices](https://wiki.openstack.org/wiki/GitCommitMessages#Structural_split_of_changes); this is recommended reading! We summarize it here:
 
-We follow standard conventions for Git commit messages, which consist of a short summary line followed by body of discussion.
-Tim Pope wrote about [commit message formatting](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
+Commits should be organized into discrete, self-contained units of change. A good rule-of-thumb is that if your commit *summary* message needs to contain the word 'and,' there are too many things happening in that commit.
 
-### Writing commit summary lines
+### Writing good commit messages
 
-**Messages start with a single-line summary of 50 characters or less**.
-Consider 50 characters as a hard limit; your summary will be truncated in the  GitHub UI otherwise.
-Write the message in the **imperative** tense, not the past tense.
-For example, "Add feature ..." and "Fix issue ..." rather than "Added feature..." and "Fixed feature...."
-Ensure the summary line contains the right keywords so that someone examining [a commit listing](https://github.com/lsst/afw/commits/master) can understand what parts of the codebase are being changed.
-For example, it is useful to prefix the commit summary with the area of code being addressed.
+We follow standard conventions for Git commit messages, which consist of a short summary line followed by body of discussion. Read Tim Pope's blog post about [commit message formatting](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
-### Writing commit message body content
-
-**The message body should be wrapped at 72 character line lengths**, and contain lists or paragraphs that explain the code changes. 
-The commit message body describes:
-
-- A short summary of what the original issue was; the reader shouldn't have to look at the GitHub issue to broadly understand what prompted the code change.
-- What the changes actually are and why they were made.
-- What the limitations of the code are. This is especially useful for future debugging.
-
-Git commit messages *are not* used to document the code and tell the reader how to use it.
-Documentation belongs in code comments, docstrings and documentation files.
-
-If the commit is trivial, a multi-line commit message may not be necessary.
-Conversely, a long message might suggest that the commit should be split.
-The code reviewer is responsible for giving feedback on the adequacy of commit messages.
-
-The OpenStack docs have [excellent thoughts on writing great commit messages](https://wiki.openstack.org/wiki/GitCommitMessages#Information_in_commit_messages)
-
-
-### Code Review
+## Code Reviews
 
 We review work before it is merged to ensure that code is maintainable and usable by someone other than the author.
 
@@ -69,52 +43,17 @@ We review work before it is merged to ensure that code is maintainable and usabl
 - Is the documentation augmented or updated to be consistent with the code changes?
 - Are the Git commits well organized and well annotated to help future developers understand the code development?
 
-Code reviews should also address whether the code fulfills design and performance requirements.
+We use GitHub's code review tools. See [their documentation](https://github.com/features/code-review) for more details.
 
 Ideally the code review *should not be a design review.* Before serious coding effort is committed to a feature (if it's a major feature), try to get an informal design review by proposing it on a GitHub issue, and discussing it there. For really, really, major things, chat with the team members on a telecon.
 
-Code review discussion should happen on the GitHub pull request, with the reviewer giving a discussion summary and conclusive thumbs-up. For larger reviews, reviewers may want to use GitHub's `Start a review`. This mode lets the reviewer queue multiple comments that are only sent once the review is submitted. Note that GitHub allows a reviewer to classify a code review: "Comment," "Approve," or "Request changes." See [here](https://help.github.com/articles/reviewing-proposed-changes-in-a-pull-request/) for more details.
+## Merging to master
 
-Reviewers should use GitHub's [line comments](https://help.github.com/articles/commenting-on-a-pull-request/#adding-line-comments-to-a-pull-request) to discuss specific pieces of code. As line comments are addressed, the developer may use GitHub's [emoji reactions](https://help.github.com/articles/about-discussions-in-issues-and-pull-requests/) to indicate that the work is done (the "👍" works well). Responding to each line comment isn't required, but it can help a developer track progress in addressing comments. We discourage replies that merely say "Done" since *text* replies generate email traffic; emoji reactions aren't emailed. Of course, use text replies if a discussion is required.
-
-Another effective way to track progress towards addressing general review comments is with [Markdown task lists](https://help.github.com/articles/about-task-lists/).
-
-Code reviews are a collaborative check-and-improve process. Reviewers do not hold absolute authority, nor can developers ignore the reviewer's suggestions. The aim is to discuss, iterate, and improve the pull request until the work is ready to be deployed on `master`.
-
-If the review becomes stuck on a design decision, that aspect of the review can be discussed on Slack to seek team-wide consensus. If an issue is outside the ticket's scope, the reviewer should file a new ticket.
-
-Note that in many cases the reviewer will mark a ticket as **Reviewed** before seeing the requested changes implemented.
-This convention is used when the review comments are non-controversial; the developer can simply implement the necessary changes and self-merge. The reviewer does not need to be consulted for final approval in this case.
-
-If there are multiple reviewers, our convention is that each review removes their name from the Reviewers list to indicate sign-off; the final reviewer switches the status to **Reviewed.** This indicates the ticket is ready to be merged.
-
-### Merging
-
-Putting a ticket in a **Reviewed** state gives the developer the go-ahead to merge the branch. It's fine to just hit the 'big green button' on GitHub at this time. If you want to, you can clean up your history before that (see the Appendix), but it's not required at this time.
+Once the ticket is reviewed, the developer can go ahead and merge the branch into master. It's fine to just hit the 'big green button' on GitHub at this time. If you want to, you can clean up your history before that (see the Appendix), but it's not required.
 
 After the ticket is merged, **delete** it from (GitHub will offer it to you).
 
 # Advanced topics
-
-## Commit organization best practices
-
-### Commits should represent discrete logical changes to the code
-
-OpenStack has an [excellent discussion of commit best practices](https://wiki.openstack.org/wiki/GitCommitMessages#Structural_split_of_changes); this is recommended reading! We summarize it here:
-
-Commits on a ticket branch should be organized into discrete, self-contained units of change.
-In general, we encourage you to err on the side of more granular commits; squashing a pull request into a single commit is an anti-pattern. A good rule-of-thumb is that if your commit *summary* message needs to contain the word 'and,' there are too many things happening in that commit.
-
-Associating commits to a single logical change makes debugging and code audits easier:
-
-- Git bisect is more effective for zeroing in on the change that introduced a regression.
-- Git blame is more helpful for explaining why a change was made.
-- Better commit organization guides reviewers through your pull request, making for more effective code reviews.
-- A bad commit can more easily be reverted later with fewer side-effects.
-
-Some edits serve only to fix white space or code style issues in existing code.
-Those whitespace and style fixes should be made in separate commits from new development.
-Usually it makes sense to fix whitespace and style issues in code *before* embarking on new development (or rebase those fixes to the beginning of your ticket branch).
 
 ## Keeping the history clean
 
