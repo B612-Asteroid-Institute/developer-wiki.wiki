@@ -11,9 +11,9 @@ Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.pyt
 
 ## Developing New Features
 
-For core developers, we use a *shared repository model*: all developers should clone the needed repositories from https://github.com/B612-Asteroid-Institute, rather than forking them to their own accounts. We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches.
+For core developers, we use a *shared repository model*: all developers should clone the needed repositories from https://github.com/B612-Asteroid-Institute, rather than forking them to their own accounts.
 
-The general workflow is:
+We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches. The general workflow is:
 * Create a new branch, with a descriptive name (for example: `feature/openorb-integration-layer` or `bugfix/output-format-error`
 * Write code, make commits
 * When your feature (or bugfix) is ready, open a pull request.
