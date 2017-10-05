@@ -7,7 +7,7 @@ If you're a core developer on an AI-sponsored project, you should already be a m
 
 ## Coding standards
 
-Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.python.org/dev/peps/pep-0008/).
+Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.python.org/dev/peps/pep-0008/) for Python code.
 
 ## Developing New Features
 
