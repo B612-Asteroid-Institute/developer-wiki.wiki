@@ -11,7 +11,7 @@ Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.pyt
 
 ## Developing New Features
 
-For core developers, we use a *shared repository model*: all developers should clone the needed repositories from `https://github.com/B612-Asteroid-Institute`, rather than forking them to their own accounts. We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches.
+For core developers, we use a *shared repository model*: all developers should clone the needed repositories from https://github.com/B612-Asteroid-Institute, rather than forking them to their own accounts. We use the [GitHub flow](https://help.github.com/articles/github-flow/) branching model. That means that all new features, bug fixes, everything, should be developed on branches.
 
 The general workflow is:
 * Create a new branch, with a descriptive name (for example: `feature/openorb-integration-layer` or `bugfix/output-format-error`
@@ -20,14 +20,7 @@ The general workflow is:
 * Assign someone in the team to review it. They will check the code passes coding standards, has unit tests, has documentation, doesn't have any obvious bugs, and generally looks OK.
 * When the code passes review, merge it to master.
 
-### The master branch
-
-`master` is the main integration branch for our repositories. The master branch should always be stable and deployable.
-In some circumstances, a `release` integration branch may be used by the release manager (details TBD). Development is not done directly on the `master` branch, but instead on feature and issue branches, as described above.
-
-Documentation edits and additions are the only scenarios where working directly on ``master`` and by-passing the code review process is permitted. In most cases, documentation writing benefits from peer editing (code review) and *can* be done on a ticket branch.
-
-The Git history of `master` **must never be re-written** with force pushes.
+For more details, see the [GitHub flow](https://help.github.com/articles/github-flow/) guide.
 
 ## Commit Organization Best Practices
 
