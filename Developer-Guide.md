@@ -24,38 +24,10 @@ For more details, see the [GitHub flow](https://help.github.com/articles/github-
 
 ## Commit Organization Best Practices
 
-### Commits should represent discrete logical changes to the code
-
-OpenStack has an [excellent discussion of commit best practices] (https://wiki.openstack.org/wiki/GitCommitMessages#Structural_split_of_changes>); this is recommended reading for all Asteroid Institute developers. This section summarizes those recommendations.
-
-Commits on a ticket branch should be organized into discrete, self-contained units of change.
-In general, we encourage you to err on the side of more granular commits; squashing a pull request into a single commit is an anti-pattern.
-A good rule-of-thumb is that if your commit *summary* message needs to contain the word 'and,' there are too many things happening in that commit.
-
-Associating commits to a single logical change makes debugging and code audits easier:
-
-- Git bisect is more effective for zeroing in on the change that introduced a regression.
-- Git blame is more helpful for explaining why a change was made.
-- Better commit organization guides reviewers through your pull request, making for more effective code reviews.
-- A bad commit can more easily be reverted later with fewer side-effects.
-
-Some edits serve only to fix white space or code style issues in existing code.
-Those whitespace and style fixes should be made in separate commits from new development.
-Usually it makes sense to fix whitespace and style issues in code *before* embarking on new development (or rebase those fixes to the beginning of your ticket branch).
-
-### Rebase commits from code reviews rather than having 'review feedback' commits
-
-Code review will result in additional commits that address code style, documentation and implementation issues.
-Authors should rebase (i.e., ``git rebase -i master``) their ticket branch to squash the post-review fixes to the pre-review commits.
-The end-goal is that a pull request, when merged, should have a coherent development story and look as if the code was written correctly the first time.
-
-There is *no need* to retain post-review commits in order to preserve code review discussions.
-So long as comments are made in the 'Conversation' and 'Files changed' tabs of the pull request GitHub will preserve that content.  
-
 ## Commit Message Best Practices
 
 Generally you should write your commit messages in an editor, not at the prompt.
-Reserve the `git commit -m "messsage"` pattern for 'work in progress' commits that will be rebased before code review.
+Reserve the `git commit -m "message"` pattern for 'work in progress' commits that will be rebased before code review.
 
 We follow standard conventions for Git commit messages, which consist of a short summary line followed by body of discussion.
 Tim Pope wrote about [commit message formatting](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
@@ -124,6 +96,26 @@ After the ticket is merged, **delete** it from (GitHub will offer it to you).
 
 # Advanced topics
 
+## Commit organization best practices
+
+### Commits should represent discrete logical changes to the code
+
+OpenStack has an [excellent discussion of commit best practices](https://wiki.openstack.org/wiki/GitCommitMessages#Structural_split_of_changes); this is recommended reading! We summarize it here:
+
+Commits on a ticket branch should be organized into discrete, self-contained units of change.
+In general, we encourage you to err on the side of more granular commits; squashing a pull request into a single commit is an anti-pattern. A good rule-of-thumb is that if your commit *summary* message needs to contain the word 'and,' there are too many things happening in that commit.
+
+Associating commits to a single logical change makes debugging and code audits easier:
+
+- Git bisect is more effective for zeroing in on the change that introduced a regression.
+- Git blame is more helpful for explaining why a change was made.
+- Better commit organization guides reviewers through your pull request, making for more effective code reviews.
+- A bad commit can more easily be reverted later with fewer side-effects.
+
+Some edits serve only to fix white space or code style issues in existing code.
+Those whitespace and style fixes should be made in separate commits from new development.
+Usually it makes sense to fix whitespace and style issues in code *before* embarking on new development (or rebase those fixes to the beginning of your ticket branch).
+
 ## Keeping the history clean
 
 We recommend that you organize commits, improve commit messages, and ensure that your work is made against the latest commits on `master` with an [interactive rebase](https://help.github.com/articles/about-git-rebase/).
@@ -139,3 +131,7 @@ A common pattern is:
    git push --force
 ```
 
+### Rebase commits from code reviews rather than having 'review feedback' commits
+
+Code review typically result in additional commits that address code style, documentation and implementation issues.
+Authors should rebase (i.e., ``git rebase -i master``) their ticket branch to squash the post-review fixes to the pre-review commits. The end-goal is that a pull request, when merged, should have a coherent development story and look as if the code was written correctly the first time.
