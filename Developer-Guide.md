@@ -1,9 +1,13 @@
 This page contains a guide for developers and contributors to Asteroid Institute software and documentation.
 
 ## Overview
-Asteroid Institute-sponsored codes live in the https://github.com/B612-Asteroid-Institute organization. They're generally publicaly available and open source.
+Asteroid Institute-sponsored codes live in the https://github.com/B612-Asteroid-Institute organization. They're generally publicly available and open source.
 
-If you're a core AI developer, you should already be a member of the organization. That allows you to create repositories, and add commits to them. If you're not a core contributor but are interested in contributing, you can fork the repository and send us a pull request.
+If you're a core developer on an AI-sponsored project, you should already be a member of the organization. That allows you to create repositories, and add commits to them. If you're not a core contributor but are interested in contributing, you can fork the repository and send us a pull request.
+
+## Coding standards
+
+Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.python.org/dev/peps/pep-0008/).
 
 ## Developing New Features
 
