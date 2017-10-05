@@ -7,5 +7,5 @@ This Guide will help you in contributing to the ADAM development effort.
 1. Team Slack
 
 ## Development
-1. Juypter Hub (tbd)
 1. Coding Standards
+1. Juypter Hub (tbd)
