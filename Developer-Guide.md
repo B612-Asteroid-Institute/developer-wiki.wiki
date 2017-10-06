@@ -84,3 +84,7 @@ A common pattern is:
 
 Code review typically result in additional commits that address code style, documentation and implementation issues.
 Authors should rebase (i.e., ``git rebase -i master``) their ticket branch to squash the post-review fixes to the pre-review commits. The end-goal is that a pull request, when merged, should have a coherent development story and look as if the code was written correctly the first time.
+
+# Acknowledgements
+
+This guide has been based on the LSST Developer Guide, http://developer.lsst.io.
