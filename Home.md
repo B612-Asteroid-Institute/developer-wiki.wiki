@@ -3,9 +3,11 @@ The Asteroid Institute is building the software that will enable researchers to 
 This Guide will help you in contributing to the ADAM development effort.
 
 ## Communication
-1. Team Google Drive
-1. Team Slack
+1. [Team Slack](https://b612adam.slack.com)
+1. Team Google Drive (ask Danica for access)
 
 ## Development
-1. Coding Standards
-1. Juypter Hub (tbd)
+1. [Coding Standards](https://github.com/B612-Asteroid-Institute/developer-wiki/wiki/Developer-Guide)
+
+## Infrastructure
+1. Juypter Hub (TBD)
