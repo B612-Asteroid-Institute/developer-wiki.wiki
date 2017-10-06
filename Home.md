@@ -2,6 +2,9 @@ The Asteroid Institute is building the software that will enable researchers to 
 
 This Guide will help you in contributing to Asteroid Institute's software efforts.
 
+## People
+1. [ADAM Core Team](https://github.com/orgs/B612-Asteroid-Institute/teams/adam/members)
+
 ## Communication
 1. [Team Slack](https://b612adam.slack.com)
 1. Team Google Drive (ask Danica for access)
