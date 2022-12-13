@@ -7,7 +7,30 @@ If you're a core developer on an AI-sponsored project, you should already be a m
 
 ## Code Formatting Standards
 
-Asteroid Institute projects follow the [PEP-8 coding guidelines](https://www.python.org/dev/peps/pep-0008/) for Python code.
+Asteroid Institute using several linting and formatting tools for its Python projects. In order to format your contributions correctly, you will want to have the following libraries installed:
+
+```
+black
+isort
+flake8
+```
+
+Most libraries will install these using the optional `[tests]` selector when installing the package in question. E.g.
+
+```
+pip install .[tests]
+```
+
+You can set up your editor to run these tools as you save files or make git commits. For automatic formatting, run:
+
+```
+black --preview .
+isort .
+```
+
+Linting checks are done automatically against your pull requests. You can check for errors there and then resubmit.
+
+
 
 ## Developing New Features
 
