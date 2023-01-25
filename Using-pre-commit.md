@@ -1,4 +1,6 @@
-## pre-commit [pre-commit](https://pre-commit.com/) is a system for running linters and code formatters.
+## pre-commit 
+
+[pre-commit](https://pre-commit.com/) is a system for running linters and code formatters.
 
 pre-commit sets the versions of these code analysis tools, and serves as an entrypoint for running them.
 
